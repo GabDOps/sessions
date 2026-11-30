@@ -1591,9 +1591,10 @@
           h("div", { class: "hero-pill" }, h("i"), "EUI · Session 02"),
           h(
             "h1",
-            { class: "title", "aria-label": "AI Workflows with GitHub Copilot" },
-            letters("AI Workflows", "l-grad"), " ",
-            letters("with GitHub Copilot", "l-out")
+            { class: "title", "aria-label": "Building effective AI workflows with GitHub" },
+            letters("Building effective", "l-grad"), " ",
+            letters("AI workflows", "l-grad"), " ",
+            letters("with GitHub", "l-out")
           ),
           h(
             "p",
@@ -1617,7 +1618,7 @@
         group: "intro",
         el,
         notes: [
-          "Welcome: Gabriela Dobrescu and Come Redon are presenting this EUI session on building AI workflows with GitHub Copilot.",
+          "Welcome: Gabriela Dobrescu and Come Redon are presenting Building effective AI workflows with GitHub for EUI.",
           "Roadmap: Start with GitHub data residency, then move from a bounded task in the CLI to parallel sessions in the Copilot app.",
           "Tip: Press Space or Right Arrow to step through interactive callouts on each slide, N to toggle these talkthrough cues, or W for the interactive CLI Workflow Builder."
         ].join("\n")
@@ -1636,9 +1637,9 @@
           el,
           notes: [
             "Frame GHEC-DR as a data-at-rest and tenant-isolation choice: private *.ghe.com namespace with IdP-managed users, EU Data Boundary (Phase 1) on Azure Availability Zones (West EU, Sweden Central, North Europe, France Central) with paired-region BC/DR, SOC 1/2 Type II, and continuous updates.",
-            "Distinguish in-region data (source code, repos, PRs, Issues, Discussions, Actions logs, BC/DR backups, direct user identifiers) from out-of-region data (pseudonymous telemetry, billing/plan admin, support tickets & logs).",
-            "Be precise on Copilot: restricted telemetry (code snippets, filenames, PII, customization) stays at rest in-region while usage/performance metrics go out-of-region; EU inference requires enabling the separate Copilot residency policy.",
-            "Mention migration via GitHub Enterprise Importer (~70s avg/repo from GHES, ADO, Bitbucket) or Expert Services, and confirm region, policy, and approved models before any EUI pilot."
+            "Describe the documented regional storage categories: repositories, source code, collaboration content, Actions data and logs, business-continuity and disaster-recovery data, and direct user identifiers.",
+            "Enable Restrict Copilot to data residency compliant models for EU regional enforcement of inference, prompts, responses, logs and telemetry; confirm available models and compatible clients.",
+            "Mention migration via GitHub Enterprise Importer (~70s avg/repo) or Expert Services, and confirm region, policy, and approved models before any EUI pilot."
           ].join("\n")
         });
       }

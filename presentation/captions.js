@@ -2,12 +2,12 @@
 window.CracktroCaptions = {
   scripts: {
     "ai-workflows-with-github-copilot": [
-      "Welcome to AI Workflows with GitHub Copilot, an EUI session with Gabriela Dobrescu and Come Redon.",
+      "Welcome to Building effective AI workflows with GitHub, an EUI session with Gabriela Dobrescu and Come Redon.",
       "We'll start with GitHub data residency, then walk through Copilot CLI and parallel sessions in the Copilot app."
     ],
     "github-data-residency": [
       "First up: GitHub Enterprise Cloud with Data Residency—a dedicated ghe.com tenant on Azure Availability Zones inside the EU Data Boundary, with clear in-region storage for code, PRs, Issues, Actions logs, and direct identifiers.",
-      "For Copilot, restricted telemetry stays at rest in-region while usage metrics stay out-of-region, and in-region inference is governed by the separate Copilot data residency policy. When ready, GitHub Enterprise Importer migrates repos and PR history at roughly seventy seconds per repo."
+      "Enable the separate Copilot data residency policy to keep inference, prompts, responses, logs and telemetry in-region using available compliant models. When ready, GitHub Enterprise Importer migrates repos and PR history at roughly seventy seconds per repo."
     ],
     "meet-copilot-cli": [
       "Part one: Meet Copilot CLI. Why bring a full multi-agent harness into the terminal?",

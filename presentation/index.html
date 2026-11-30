@@ -18,7 +18,7 @@
     {
       "@type": "WebPageElement",
       "position": 1,
-      "name": "AI Workflows with GitHub Copilot",
+      "name": "Building effective AI workflows with GitHub",
       "url": "#ai-workflows-with-github-copilot",
       "keywords": "EUI CLI app Gabriela Dobrescu Come Redon",
       "description": "Gabriela Dobrescu and Come Redon introduce the EUI session."
@@ -29,7 +29,7 @@
       "name": "GitHub with data residency",
       "url": "#github-data-residency",
       "keywords": "data residency GHE.com EU Data Boundary Azure Availability Zones restricted telemetry Copilot inference GEI",
-      "description": "Dedicated ghe.com EU tenancy on Azure, in-region vs. out-of-region data boundaries, Copilot telemetry and inference policy, and GEI migration."
+      "description": "Dedicated ghe.com EU tenancy on Azure, regional storage commitments, Copilot residency policy, and migration planning."
     },
     {
       "@type": "WebPageElement",
@@ -120,7 +120,7 @@
 <body>
 <noscript>
   <main style="max-width:48em;margin:3em auto;padding:0 1.5em;font:16px/1.6 system-ui,sans-serif;color:#e6edf3;background:#0d1117">
-    <h1>AI Workflows with GitHub Copilot</h1>
+    <h1>Building effective AI workflows with GitHub</h1>
     <p>EUI session with Gabriela Dobrescu and Come Redon. Enable JavaScript to view the CLI and app presentation.</p>
   </main>
 </noscript>
@@ -376,31 +376,32 @@
           </ul>
         </div>
         <div class="extension-card">
-          <div class="extension-icon violet">02</div><span class="extension-kicker">STORAGE BOUNDARY</span>
-          <h3>In-region vs. out-of-region</h3>
+          <div class="extension-icon violet">02</div><span class="extension-kicker">REGIONAL STORAGE</span>
+          <h3>Your development data in-region</h3>
           <ul class="residency-list">
-            <li><strong>Stored in-region:</strong> Source code, repositories, PRs, Issues, Discussions, Actions data &amp; logs, BC/DR backups, and direct identifiers (name, email, IP).</li>
-            <li><strong>Outside region:</strong> Pseudonymous telemetry (GUIDs/hashes), paid-plan billing &amp; admin, and support/feedback tickets &amp; logs.</li>
+            <li><strong>Code &amp; collaboration:</strong> Repositories, source code, pull requests, Issues, Discussions &amp; comments.</li>
+            <li><strong>Operational data:</strong> GitHub Actions data &amp; logs, and business-continuity &amp; disaster-recovery data.</li>
+            <li><strong>Identifying information:</strong> Names, email addresses, usernames &amp; IP addresses.</li>
           </ul>
         </div>
         <div class="extension-card">
           <div class="extension-icon blue-icon">03</div><span class="extension-kicker">GITHUB COPILOT</span>
-          <h3>Telemetry &amp; inference policy</h3>
+          <h3>EU inference &amp; data policy</h3>
           <ul class="residency-list">
-            <li><strong>Restricted telemetry:</strong> Code snippets, filenames, PII &amp; customization stay at rest <strong>in-region</strong>; usage metrics go out-of-region.</li>
-            <li><strong>Inference control:</strong> Enable the separate Copilot residency policy for the EU to keep prompts, responses, inference &amp; logs in-region.</li>
+            <li><strong>Separate enterprise policy:</strong> Enable <em>Restrict Copilot to data residency compliant models</em> for EU regional enforcement.</li>
+            <li><strong>With the policy enabled:</strong> Inference, prompts, responses, logs &amp; telemetry remain in-region, using available compliant models.</li>
           </ul>
         </div>
       </div>
       <div class="guardrail"><strong>Migration &amp; pilot checklist:</strong> Move repos, PRs &amp; reviews via GitHub Enterprise Importer (~70s avg/repo) or Expert Services. Confirm your EU region, Copilot policy, and approved models before a pilot.</div>
-      <footer class="slide-footer residency-sources"><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-storage-of-your-data-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: storage and exceptions &nearr;</a><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: Copilot with data residency &nearr;</a><a href="https://trust.github.com" target="_blank" rel="noopener noreferrer">GitHub Trust Center &nearr;</a></footer>
+      <footer class="slide-footer residency-sources"><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-storage-of-your-data-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: regional data storage &nearr;</a><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: Copilot with data residency &nearr;</a><a href="https://trust.github.com" target="_blank" rel="noopener noreferrer">GitHub Trust Center &nearr;</a></footer>
     </div>
   </section>
 </template>
 <script src="runtime.js?v=8"></script>
-<script src="captions.js?v=13"></script>
+<script src="captions.js?v=14"></script>
 <script src="cli-wizard.js?v=8"></script>
 <script src="copilot-app/app-deck.js?v=12"></script>
-<script src="deck.js?v=13"></script>
+<script src="deck.js?v=14"></script>
 </body>
 </html>
