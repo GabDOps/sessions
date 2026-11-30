@@ -7,31 +7,7 @@ window.createCopilotAppSlides = () => {
     },
     {
       id: "what-is-the-copilot-app",
-      notes: "Say: Bring issues, agent sessions, changes and pull requests together in one app. Several sessions can work in parallel.\nExplain: Worktree sessions have separate branches and directories. A worktree separates work; it is not a security sandbox.\nContext: GitHub issues and pull requests are native. Azure DevOps is available through its integration."
-    },
-    {
-      id: "many-workstreams",
-      notes: "Say: Start separate sessions for terms, cart and security hardening. Each worktree session has its own branch and directory, so the agents do not edit the same checkout.\nCaution: Separate worktrees do not prevent merge conflicts. We still inspect and integrate each change."
-    },
-    {
-      id: "issue-to-merge",
-      notes: "Say: Start with an issue and clear acceptance criteria. Choose a mode, inspect the diff, open a pull request and review checks and feedback.\nRemember: The agent can help with the work, but people remain accountable for the final review and merge decision."
-    },
-    {
-      id: "choose-your-mode",
-      notes: "Say: Interactive is a back-and-forth. Plan proposes an approach for approval. Autopilot gives the agent more autonomy on a clear task.\nCaution: Mode, tool permissions, sandbox configuration and enterprise policies are separate controls."
-    },
-    {
-      id: "extend-and-automate",
-      notes: "Say: MCP connects approved tools and services; skills provide reusable task guidance. Automations run saved tasks on demand or on a schedule.\nAdd: Projects can coordinate a goal across repositories or non-code work. Availability and access depend on settings and policy."
-    },
-    {
-      id: "get-started",
-      notes: "Say: Download the GitHub Copilot app, sign in, connect a repository or folder, and start a session. This is the GitHub Copilot app, not the separate Microsoft Copilot app.\nCheck: Business and Enterprise users need the app enabled by their organization."
-    },
-    {
-      id: "live-demo",
-      notes: "Transition: Let's move to OctoCAT Supply. Start with the issue, launch separate sessions, and show how you return to review the resulting changes and pull requests.\nCaution: Use the prepared demo and do not merge demonstration changes."
+      notes: "Say: Bring issues, agent sessions, changes and pull requests together in one app. Several sessions can work in parallel.\nExplain: Worktree sessions have separate branches and directories. A worktree separates work; it is not a security sandbox.\nContext: GitHub issues and pull requests are native. Azure DevOps is available through its integration.\nTransition: Move straight into the live demo after stepping through all four pillars."
     }
   ];
 
@@ -41,6 +17,8 @@ window.createCopilotAppSlides = () => {
 
     const buttons = [...container.querySelectorAll("[data-step]")];
     const details = [...container.querySelectorAll("[data-step-detail]")];
+    const scenes = [...container.querySelectorAll("[data-step-scene]")];
+    const stepBadge = container.querySelector("[data-step-badge]");
     let current = 0;
 
     function show(index) {
@@ -52,9 +30,26 @@ window.createCopilotAppSlides = () => {
       details.forEach(detail => {
         detail.hidden = Number(detail.dataset.stepDetail) !== current;
       });
+      scenes.forEach(scene => {
+        const active = Number(scene.dataset.stepScene) === current;
+        scene.hidden = !active;
+        scene.classList.toggle("is-active", active);
+      });
+      if (stepBadge) {
+        stepBadge.textContent = `0${current + 1} / 0${buttons.length}`;
+      }
     }
 
     buttons.forEach((button, i) => button.addEventListener("click", () => show(i)));
+
+    // Allow clicking mini session rows inside Scene 02 to inspect focus state
+    container.querySelectorAll(".app-session-row").forEach(row => {
+      row.addEventListener("click", () => {
+        container.querySelectorAll(".app-session-row").forEach(r => r.classList.remove("is-focused"));
+        row.classList.add("is-focused");
+      });
+    });
+
     show(0);
     return {
       enter(direction) {
