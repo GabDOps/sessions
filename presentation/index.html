@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Building effective AI workflows with GitHub Copilot</title>
+<meta name="description" content="An EUI session with Gabriela Dobrescu and Come Redon: GitHub data residency, research and planning in Copilot CLI, and parallel sessions in the GitHub Copilot app.">
+<link rel="stylesheet" href="copilot-app/app.css?v=11">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117' stroke='%233fb950' stroke-width='3'/%3E%3Cpath d='M18 22l12 10-12 10M34 42h14' fill='none' stroke='%235fed83' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PresentationDigitalDocument",
+  "name": "Building effective AI workflows with GitHub Copilot",
+  "description": "EUI session on Copilot CLI, the GitHub Copilot app and GitHub data residency.",
+  "hasPart": [
+    {
+      "@type": "WebPageElement",
+      "position": 1,
+      "name": "Building effective AI workflows with GitHub Copilot",
+      "url": "#github-copilot-cli",
+      "keywords": "EUI CLI app Gabriela Dobrescu Come Redon",
+      "description": "Gabriela Dobrescu and Come Redon introduce the EUI session."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 2,
+      "name": "GitHub with data residency",
+      "url": "#github-data-residency",
+      "keywords": "data residency GHE.com EU Data Boundary Azure Availability Zones restricted telemetry Copilot inference GEI",
+      "description": "Dedicated ghe.com EU tenancy on Azure, in-region vs. out-of-region data boundaries, Copilot telemetry and inference policy, and GEI migration."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 3,
+      "name": "Part 01 — Meet Copilot CLI",
+      "url": "#meet-copilot-cli",
+      "keywords": "overview section meet copilot cli",
+      "description": "Section map for what GitHub Copilot CLI is and what ships out of the box."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 4,
+      "name": "What is the Copilot CLI?",
+      "url": "#what-is-the-copilot-cli",
+      "keywords": "what is copilot cli delegate sub-agents terminal interactive devops",
+      "description": "Built to delegate, not just chat: a home of capable agents in your terminal with live stepped CLI preview."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 5,
+      "name": "What’s in the box",
+      "url": "#whats-in-the-box",
+      "keywords": "vs code harness models copilot fusion 30% discount interactive plan autopilot shift+tab rubber duck research fleet delegate mcp sandbox issues prs actions",
+      "description": "Six out-of-the-box pillars including Copilot Fusion (30% discount until end of the year), 3 session modes + specialized agents, and native GitHub context."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 6,
+      "name": "Part 02 — Commands & Modes",
+      "url": "#commands-and-modes",
+      "keywords": "slash commands modes headless server sdk",
+      "description": "Section map for the interactive slash command cheat sheet and execution surfaces."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 7,
+      "name": "Slash command cheat sheet",
+      "url": "#slash-command-cheat-sheet",
+      "keywords": "/plan /review /rubber-duck /diff /fleet /delegate /remote /every /after /model /agent /skills /mcp /sandbox /yolo /fork /cwd /cd /context",
+      "description": "Interactive 2x2 slash command matrix with live simulated terminal output and /context spotlight."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 8,
+      "name": "Many modes. Many use cases.",
+      "url": "#many-modes-many-use-cases",
+      "keywords": "interactive headless copilot -p copilot --server json-rpc copilot sdk yaml cicd",
+      "description": "Interactive TUI ($ copilot), Headless automation ($ copilot -p), and JSON-RPC Server ($ copilot --server) for Copilot SDK."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 9,
+      "name": "Part 03 — Agentic Workflow",
+      "url": "#agentic-workflow",
+      "keywords": "workflow research plan fleet delegate context sandboxes",
+      "description": "Section map for the 4-stage demo workflow and context/sandbox best practices."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 10,
+      "name": "The Agentic Workflow",
+      "url": "#the-agentic-workflow",
+      "keywords": "/research /plan /fleet /delegate git worktrees mission control local cloud",
+      "description": "Four-stage pipeline: 01 /research Explore, 02 /plan Architect, 03 /fleet Parallelize locally, 04 /delegate Cloud handoff."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 11,
+      "name": "Context & Sandboxes",
+      "url": "#context-and-sandboxes",
+      "keywords": "/context token window sub-agents copilot fusion 30% discount /sandbox /yolo cloud sandbox safety",
+      "description": "Visual guide to keeping your context window lean with sub-agents, saving 30% through year-end with Copilot Fusion, and running safely inside sandboxes."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 12,
+      "name": "Let’s jump into the demo.",
+      "url": "#lets-jump-into-the-demo",
+      "keywords": "live demo finale checklist wizard",
+      "description": "CLI demo checklist and workflow wizard before the handoff to the Copilot app."
+    },
+    { "@type": "WebPageElement", "position": 13, "url": "#github-copilot-app", "name": "GitHub Copilot app", "description": "Direct several agents from one desktop workspace." },
+    { "@type": "WebPageElement", "position": 14, "url": "#what-is-the-copilot-app", "name": "What is the Copilot app?", "description": "Move between issues, agent sessions, changes and pull requests." },
+    { "@type": "WebPageElement", "position": 15, "url": "#many-workstreams", "name": "One goal. Many workstreams.", "description": "Give independent tasks separate branches and working directories." },
+    { "@type": "WebPageElement", "position": 16, "url": "#issue-to-merge", "name": "From issue to merge", "description": "Start with acceptance criteria and finish with a review and a human decision." },
+    { "@type": "WebPageElement", "position": 17, "url": "#choose-your-mode", "name": "Three modes. Your call.", "description": "Choose Interactive, Plan or Autopilot without confusing autonomy with permissions." },
+    { "@type": "WebPageElement", "position": 18, "url": "#extend-and-automate", "name": "Connect. Customize. Automate.", "description": "Use MCP servers, skills, automations and Projects." },
+    { "@type": "WebPageElement", "position": 19, "url": "#get-started", "name": "Ready to take flight?", "description": "Install the GitHub Copilot app and start a bounded task." },
+    { "@type": "WebPageElement", "position": 20, "url": "#live-demo", "name": "Let's see it in action.", "description": "Move to OctoCAT Supply and inspect the evidence before deciding what ships." }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript>
+  <main style="max-width:48em;margin:3em auto;padding:0 1.5em;font:16px/1.6 system-ui,sans-serif;color:#e6edf3;background:#0d1117">
+    <h1>Building effective AI workflows with GitHub Copilot</h1>
+    <p>EUI session with Gabriela Dobrescu and Come Redon. Enable JavaScript to view the CLI and app presentation.</p>
+  </main>
+</noscript>
+<template id="slide-github-copilot-app">
+  <section class="slide hero">
+    <div class="hero-ghost" aria-hidden="true">
+      <div>DIRECT AGENTS &nbsp; SHIP TOGETHER &nbsp; DIRECT AGENTS</div>
+      <div>PLAN &nbsp; BUILD &nbsp; REVIEW &nbsp; PLAN &nbsp; BUILD</div>
+    </div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="pill"><span class="live-dot"></span> EUI SESSION 02 &middot; AGENTIC DEVELOPMENT</div>
+        <h1 class="hero-title"><span>GitHub</span> <span class="gradient">Copilot</span> <span class="outline">App</span></h1>
+        <p class="hero-subtitle">Many agents. One place.<br><strong>You stay in control.</strong></p>
+        <div class="hints">
+          <span><kbd>&rarr; / Space</kbd> Step &amp; advance</span>
+          <span><kbd>G</kbd> Slide map</span>
+          <span><kbd>N</kbd> Speaker notes</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-window">
+          <div class="mock-bar"><span class="window-lights"><i></i><i></i><i></i></span><span>GitHub Copilot</span><span>YOUR WORKSPACE</span></div>
+          <div class="mock-body">
+            <div class="mock-sidebar">
+              <div class="mock-brand">GH <span>Copilot</span></div>
+              <div class="mock-nav">Pull requests</div>
+              <div class="mock-nav">Issues</div>
+              <div class="mock-nav">Automations</div>
+              <div class="mock-label">SESSIONS</div>
+              <div class="mock-nav selected">OctoCAT Supply</div>
+              <div class="mock-child"><i></i> Terms download</div>
+              <div class="mock-child"><i></i> Shopping cart</div>
+              <div class="mock-child"><i></i> Security hardening</div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-heading">Your agents, at work <span>3 SESSIONS</span></div>
+              <div class="mock-prompt"><span>YOU</span><p>Help us make the store ready for our customers.</p></div>
+              <div class="mock-reply"><span>COPILOT</span><p>I'll work through the tasks in separate sessions, keeping each change ready for your review.</p></div>
+              <div class="mock-tasks">
+                <div><i></i><span>Terms download</span><b>IN PROGRESS</b></div>
+                <div><i></i><span>Shopping cart</span><b>IN PROGRESS</b></div>
+                <div><i></i><span>Security hardening</span><b>IN PROGRESS</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-foot">ILLUSTRATIVE WORKSPACE <span>ONE PLACE TO DIRECT THE WORK</span></div>
+        </div>
+        <div class="float-tag"><span>01</span> YOUR GOAL <b>&rarr;</b> MANY WORKSTREAMS</div>
+      </div>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">ISSUE TO MERGE &nbsp; &bull; &nbsp; PARALLEL SESSIONS &nbsp; &bull; &nbsp; YOUR CONTEXT &nbsp; &bull; &nbsp; HUMAN REVIEW &nbsp; &bull; &nbsp; ISSUE TO MERGE</div>
+  </section>
+</template>
+<template id="slide-what-is-the-copilot-app">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Meet the GitHub Copilot app</div><h2>What is the <span class="gradient">Copilot app?</span></h2></div>
+        <div class="header-tag">ISSUE TO MERGE &middot; IN ONE APP</div>
+      </header>
+      <div class="overview-grid slide-main" data-steps>
+        <div class="feature-list" aria-label="Copilot app capabilities">
+          <button type="button" class="feature" data-step="0"><span class="feature-num">01</span><span><strong>One place to direct the work</strong><small>Move from a task to changes, review and a pull request.</small></span></button>
+          <button type="button" class="feature" data-step="1"><span class="feature-num">02</span><span><strong>Several sessions at once</strong><small>Run and steer different workstreams side by side.</small></span></button>
+          <button type="button" class="feature" data-step="2"><span class="feature-num">03</span><span><strong>Separate worktree workspaces</strong><small>Give each worktree session its own branch and directory.</small></span></button>
+          <button type="button" class="feature" data-step="3"><span class="feature-num">04</span><span><strong>Context where you need it</strong><small>Use GitHub issues and PRs; connect Azure DevOps too.</small></span></button>
+        </div>
+        <div class="screen-panel">
+          <div class="screen-frame">
+            <img src="copilot-app/assets/copilot-app-screen.png" alt="The GitHub Copilot app interface with its sidebar and session workspace">
+          </div>
+          <div class="screen-caption">
+            <div class="caption-label">THE IDEA</div>
+            <p data-step-detail="0">Direct agents, inspect their work and carry it into the review process.</p>
+            <p data-step-detail="1">Switch between sessions without losing the conversation for each task.</p>
+            <p data-step-detail="2">A worktree separates files and branches. It is not a security sandbox.</p>
+            <p data-step-detail="3">Native GitHub context; Azure DevOps is available through its integration.</p>
+          </div>
+          <div class="figure-note">Reference screenshot &middot; interface labels may change</div>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>SELECT A CARD OR PRESS &rarr; TO STEP THROUGH</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-many-workstreams">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Parallel sessions</div><h2>One goal. <span class="gradient">Many workstreams.</span></h2><p class="subtitle">Give each task room to move, then bring the results back for review.</p></div>
+        <div class="header-tag blue">LOCAL WORKTREE EXAMPLE</div>
+      </header>
+      <div class="worktree-layout slide-main" data-steps>
+        <div class="repo-node"><span class="repo-mark">GH</span><div><strong>OctoCAT Supply</strong><small>ONE REPOSITORY &middot; THREE TASKS</small></div><span class="repo-branch">main</span></div>
+        <div class="worktree-connectors" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="worktree-cards">
+          <button type="button" class="worktree-card" data-step="0">
+            <span class="card-top"><span>SESSION 01</span><span class="card-dot"></span></span>
+            <strong>Terms download</strong><small>Implement a clearly scoped issue.</small>
+            <span class="branch-chip">WORKTREE <b>/</b> terms-download</span>
+          </button>
+          <button type="button" class="worktree-card" data-step="1">
+            <span class="card-top"><span>SESSION 02</span><span class="card-dot"></span></span>
+            <strong>Shopping cart</strong><small>Build a separate customer-facing feature.</small>
+            <span class="branch-chip">WORKTREE <b>/</b> shopping-cart</span>
+          </button>
+          <button type="button" class="worktree-card" data-step="2">
+            <span class="card-top"><span>SESSION 03</span><span class="card-dot"></span></span>
+            <strong>Security hardening</strong><small>Investigate and address a separate area of the code.</small>
+            <span class="branch-chip">WORKTREE <b>/</b> security-review</span>
+          </button>
+        </div>
+        <div class="callout-line">
+          <span class="callout-icon">i</span>
+          <p data-step-detail="0"><strong>Separate directory, separate branch.</strong> The terms task has its own files and conversation.</p>
+          <p data-step-detail="1"><strong>Keep another task moving.</strong> The cart session can run without waiting for the terms work.</p>
+          <p data-step-detail="2"><strong>Integration still matters.</strong> Review each result; overlapping changes can conflict when brought together.</p>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>ILLUSTRATIVE TASKS &middot; SELECT A SESSION TO EXPLORE</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-issue-to-merge">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">The agentic workflow</div><h2>From <span class="gradient">issue to merge.</span></h2><p class="subtitle">Keep the work, the context and the review in the same place.</p></div>
+        <div class="header-tag purple">YOU DECIDE WHAT SHIPS</div>
+      </header>
+      <div class="journey-layout slide-main" data-steps>
+        <div class="journey-cards">
+          <button type="button" class="journey-card" data-step="0"><span class="journey-num">01</span><span class="journey-icon">#</span><strong>Pick an issue</strong><small>Start with the task and its acceptance criteria.</small></button>
+          <button type="button" class="journey-card" data-step="1"><span class="journey-num">02</span><span class="journey-icon">&gt;_</span><strong>Start a session</strong><small>Choose a mode and give the agent context.</small></button>
+          <button type="button" class="journey-card" data-step="2"><span class="journey-num">03</span><span class="journey-icon">+/-</span><strong>Review changes</strong><small>Inspect the diff, ask questions and run checks.</small></button>
+          <button type="button" class="journey-card" data-step="3"><span class="journey-num">04</span><span class="journey-icon">PR</span><strong>Open a PR</strong><small>Bring the proposed change into team review.</small></button>
+          <button type="button" class="journey-card" data-step="4"><span class="journey-num">05</span><span class="journey-icon">&check;</span><strong>Review &amp; decide</strong><small>Check CI and feedback; follow your merge policy.</small></button>
+        </div>
+        <div class="journey-detail">
+          <span class="detail-label">PRESENTER FOCUS</span>
+          <p data-step-detail="0">A good issue gives the agent a goal, constraints and a way to know when it is done.</p>
+          <p data-step-detail="1">Start from the issue or repository, then choose how closely you want to steer.</p>
+          <p data-step-detail="2">The agent can propose changes and run tests; you still inspect the result.</p>
+          <p data-step-detail="3">Open a pull request so the change can go through the team's normal process.</p>
+          <p data-step-detail="4">People remain accountable for review and the final merge decision.</p>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>SELECT A STAGE OR PRESS &rarr; TO FOLLOW THE WORKFLOW</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-choose-your-mode">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Choose how you collaborate</div><h2>Three modes. <span class="gradient">Your call.</span></h2><p class="subtitle">Match the level of autonomy to the clarity and risk of the task.</p></div>
+        <div class="header-tag blue">YOU CAN STEER THE SESSION</div>
+      </header>
+      <div class="mode-layout slide-main">
+        <div class="app-mode-card">
+          <span class="mode-index">01 / COLLABORATE</span><div class="mode-symbol">&gt;_</div>
+          <h3>Interactive</h3><p>Work with the agent as it goes. Answer questions and refine the direction together.</p>
+          <span class="mode-best">BEST FOR <b>close steering</b></span>
+        </div>
+        <div class="app-mode-card plan">
+          <span class="mode-index">02 / THINK FIRST</span><div class="mode-symbol">=</div>
+          <h3>Plan</h3><p>Ask for an approach first. Review and approve the plan before the agent proceeds.</p>
+          <span class="mode-best">BEST FOR <b>uncertain scope</b></span>
+        </div>
+        <div class="app-mode-card auto">
+          <span class="mode-index">03 / DELEGATE</span><div class="mode-symbol">&rarr;</div>
+          <h3>Autopilot</h3><p>Let the agent work more autonomously on a well-defined task, within its permissions.</p>
+          <span class="mode-best">BEST FOR <b>clear outcomes</b></span>
+        </div>
+      </div>
+      <div class="guardrail"><strong>Modes are not permissions.</strong> Tool approvals, sandbox settings and enterprise policies are separate controls.</div>
+      <footer class="slide-footer"><span>SET THE BOUNDARIES &middot; REVIEW THE RESULT</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-extend-and-automate">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Make the app yours</div><h2>Connect. Customize. <span class="gradient">Automate.</span></h2><p class="subtitle">Bring useful context and repeatable work into your agent workflow.</p></div>
+        <div class="header-tag purple">TOOLS YOU CHOOSE</div>
+      </header>
+      <div class="extension-layout slide-main">
+        <div class="extension-card">
+          <div class="extension-icon green">&lt;/&gt;</div><span class="extension-kicker">CONNECT</span>
+          <h3>MCP servers</h3><p>Connect approved tools and services so agents can use the context and actions you make available.</p>
+        </div>
+        <div class="extension-card">
+          <div class="extension-icon violet">*</div><span class="extension-kicker">CUSTOMIZE</span>
+          <h3>Skills</h3><p>Give agents reusable, task-specific guidance instead of starting from scratch every time.</p>
+        </div>
+        <div class="extension-card">
+          <div class="extension-icon blue-icon">&#8635;</div><span class="extension-kicker">REPEAT</span>
+          <h3>Automations</h3><p>Save an agent task and run it on a schedule or on demand, such as a recurring compliance check.</p>
+        </div>
+      </div>
+      <div class="project-banner"><span class="project-mark">P</span><p><strong>Projects</strong> can coordinate a goal across repositories or non-code work.</p><span>ONE GOAL &middot; SHARED CONTEXT</span></div>
+      <footer class="slide-footer"><span>ACCESS AND AVAILABLE FEATURES DEPEND ON YOUR SETTINGS AND POLICY</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-github-data-residency">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Enterprise controls &middot; Powered by Microsoft Azure</div><h2>GitHub with <span class="gradient">data residency</span></h2>
+        <p class="subtitle">Your code, your choice &mdash; EU Data Boundary on a dedicated ghe.com tenant, without self-hosting.</p></div>
+        <div class="header-tag blue">GHEC-DR &middot; EU</div>
+      </header>
+      <div class="extension-layout residency-grid slide-main">
+        <div class="extension-card">
+          <div class="extension-icon green">01</div><span class="extension-kicker">ARCHITECTURE &amp; TENANCY</span>
+          <h3>Dedicated ghe.com tenant</h3>
+          <ul class="residency-list">
+            <li><strong>Isolated namespace:</strong> Custom <code>*.ghe.com</code> domain with IdP-backed Enterprise Managed Users.</li>
+            <li><strong>EU Data Boundary:</strong> Azure Availability Zones &amp; paired-region BC/DR (<code>West EU</code>, <code>Sweden Central</code>, <code>North Europe</code>, <code>France Central</code>).</li>
+            <li><strong>Always current:</strong> Continuous updates from the GitHub.com pipeline; SOC 1 &amp; SOC 2 Type II.</li>
+          </ul>
+        </div>
+        <div class="extension-card">
+          <div class="extension-icon violet">02</div><span class="extension-kicker">STORAGE BOUNDARY</span>
+          <h3>In-region vs. out-of-region</h3>
+          <ul class="residency-list">
+            <li><strong>Stored in-region:</strong> Source code, repositories, PRs, Issues, Discussions, Actions data &amp; logs, BC/DR backups, and direct identifiers (name, email, IP).</li>
+            <li><strong>Outside region:</strong> Pseudonymous telemetry (GUIDs/hashes), paid-plan billing &amp; admin, and support/feedback tickets &amp; logs.</li>
+          </ul>
+        </div>
+        <div class="extension-card">
+          <div class="extension-icon blue-icon">03</div><span class="extension-kicker">GITHUB COPILOT</span>
+          <h3>Telemetry &amp; inference policy</h3>
+          <ul class="residency-list">
+            <li><strong>Restricted telemetry:</strong> Code snippets, filenames, PII &amp; customization stay at rest <strong>in-region</strong>; usage metrics go out-of-region.</li>
+            <li><strong>Inference control:</strong> Enable the separate Copilot residency policy for the EU to keep prompts, responses, inference &amp; logs in-region.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guardrail"><strong>Migration &amp; pilot checklist:</strong> Move repos, PRs &amp; reviews via GitHub Enterprise Importer (~70s avg/repo) or Expert Services. Confirm your EU region, Copilot policy, and approved models before a pilot.</div>
+      <footer class="slide-footer residency-sources"><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-storage-of-your-data-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: storage and exceptions &nearr;</a><a href="https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency" target="_blank" rel="noopener noreferrer">GitHub Docs: Copilot with data residency &nearr;</a><a href="https://trust.github.com" target="_blank" rel="noopener noreferrer">GitHub Trust Center &nearr;</a></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-get-started">
+  <section class="slide">
+    <div class="page setup-page">
+      <header class="page-header">
+        <div><div class="kicker">Get started with the app</div><h2>Ready to <span class="gradient">take flight?</span></h2></div>
+        <div class="header-tag">MACOS &middot; WINDOWS &middot; LINUX</div>
+      </header>
+      <div class="setup-content slide-main">
+        <div class="download-copy">
+          <span class="download-label">DOWNLOAD FROM</span>
+          <a class="download-link" href="https://github.com/features/ai/github-app" target="_blank" rel="noopener noreferrer">github.com/features/ai/github-app <span aria-hidden="true">&nearr;</span></a>
+          <p>Install the <strong>GitHub Copilot app</strong>, sign in and bring your first task.</p>
+        </div>
+        <div class="setup-steps">
+          <div><span>01</span><strong>Sign in</strong><small>Use your GitHub account.</small></div>
+          <div><span>02</span><strong>Connect work</strong><small>Add a repository or local folder.</small></div>
+          <div><span>03</span><strong>Start a session</strong><small>Choose a mode and describe the task.</small></div>
+        </div>
+        <div class="setup-note">For Business and Enterprise, the app must be enabled by your organization. Available features and permissions can vary.</div>
+      </div>
+      <footer class="slide-footer"><span>GITHUB COPILOT APP &middot; GETTING STARTED</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-live-demo">
+  <section class="slide">
+    <div class="page demo-page">
+      <header class="page-header">
+        <div><div class="kicker">Session 02 &middot; Live demo</div><h2>Let's see it <span class="gradient">in action.</span></h2><p class="subtitle">One storefront. A few independent asks. One human in the lead.</p></div>
+        <div class="header-tag">OCTOCAT SUPPLY</div>
+      </header>
+      <div class="demo-layout slide-main">
+        <div class="demo-intro">
+          <span class="demo-pill"><span class="live-dot"></span> MANY AGENTS &middot; ONE TEAM</span>
+          <h3>Give each task<br><span class="gradient">its own session.</span></h3>
+          <p>Start the work, switch between sessions, then inspect the changes and the pull request.</p>
+        </div>
+        <div class="demo-list">
+          <div><span>01</span><strong>Terms &amp; conditions</strong><small>Start from an issue</small></div>
+          <div><span>02</span><strong>Shopping cart</strong><small>Describe the desired outcome</small></div>
+          <div><span>03</span><strong>Security hardening</strong><small>Explore a separate workstream</small></div>
+          <div class="demo-review"><span>&check;</span><strong>Review, then decide</strong><small>Changes &middot; checks &middot; team feedback</small></div>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>DEMO TASKS ARE EXAMPLES &middot; NO AUTOMATIC MERGE</span></footer>
+    </div>
+  </section>
+</template>
+<script src="runtime.js?v=8"></script>
+<script src="captions.js?v=11"></script>
+<script src="cli-wizard.js?v=8"></script>
+<script src="copilot-app/app-deck.js?v=10"></script>
+<script src="deck.js?v=11"></script>
+</body>
+</html>
