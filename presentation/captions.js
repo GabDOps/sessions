@@ -2,7 +2,7 @@
 window.CracktroCaptions = {
   scripts: {
     "github-copilot-cli": [
-      "Welcome to Building effective AI workflows with GitHub Copilot, an EUI session with Gabriela Dobrescu and Come Redon.",
+      "Welcome to Building AI workflows with GitHub Copilot, an EUI session with Gabriela Dobrescu and Come Redon.",
       "We'll start with GitHub data residency, then walk through Copilot CLI and parallel sessions in the Copilot app."
     ],
     "github-data-residency": [

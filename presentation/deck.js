@@ -1590,8 +1590,8 @@
           h("div", { class: "hero-pill" }, h("i"), "EUI · Session 02"),
           h(
             "h1",
-            { class: "title", "aria-label": "Building effective AI workflows with GitHub Copilot" },
-            letters("Building effective", "l-grad"), " ",
+            { class: "title", "aria-label": "Building AI workflows with GitHub Copilot" },
+            letters("Building", "l-grad"), " ",
             letters("AI workflows", "l-grad"), " ",
             letters("with GitHub Copilot", "l-out")
           ),
@@ -1617,7 +1617,7 @@
         group: "intro",
         el,
         notes: [
-          "Welcome: Gabriela Dobrescu and Come Redon are presenting this EUI session on building effective AI workflows with GitHub Copilot.",
+          "Welcome: Gabriela Dobrescu and Come Redon are presenting this EUI session on building AI workflows with GitHub Copilot.",
           "Roadmap: Start with GitHub data residency, then move from a bounded task in the CLI to parallel sessions in the Copilot app.",
           "Tip: Press Space or Right Arrow to step through interactive callouts on each slide, N to toggle these talkthrough cues, or W for the interactive CLI Workflow Builder."
         ].join("\n")
