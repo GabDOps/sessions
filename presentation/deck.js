@@ -1199,7 +1199,7 @@
       title: "Pre-demo 5-slide run",
       summary: "Jump straight through the core 5 slides in talkthrough order before switching to your live terminal.",
       slides: [
-        "github-copilot-cli",
+        "ai-workflows-with-github-copilot",
         "what-is-the-copilot-cli",
         "whats-in-the-box",
         "slash-command-cheat-sheet",
@@ -1558,10 +1558,12 @@
   const slides = ({ h, letters, resetIndex }) => {
     const out = [];
 
-    // 1. HERO SLIDE (#github-copilot-cli)
+    // 1. HERO SLIDE (#ai-workflows-with-github-copilot)
     {
       resetIndex();
       const marqueeItems = [
+        "AI WORKFLOWS",
+        "DATA RESIDENCY",
         "COPILOT CLI",
         "/RESEARCH",
         "/PLAN",
@@ -1571,7 +1573,6 @@
         "/SANDBOX ENABLE",
         "/CONTEXT TOKEN WINDOW",
         "COPILOT APP",
-        "DATA RESIDENCY",
         "HUMAN REVIEW"
       ];
       const trackHalf = () => marqueeItems.flatMap(t => [t, h("b", {}, "✦")]);
@@ -1581,7 +1582,7 @@
         h(
           "div",
           { class: "hero-bg", "aria-hidden": "true" },
-          h("div", {}, "COPILOT CLI · PARALLEL AGENTS · WORKTREES · SANDBOXES · COPILOT CLI · "),
+          h("div", {}, "AI WORKFLOWS · PARALLEL AGENTS · WORKTREES · SANDBOXES · AI WORKFLOWS · "),
           h("div", {}, "/RESEARCH · /PLAN · /FLEET · /DELEGATE · /CONTEXT · /RUBBER-DUCK · ")
         ),
         h(
@@ -1590,9 +1591,8 @@
           h("div", { class: "hero-pill" }, h("i"), "EUI · Session 02"),
           h(
             "h1",
-            { class: "title", "aria-label": "Building AI workflows with GitHub Copilot" },
-            letters("Building", "l-grad"), " ",
-            letters("AI workflows", "l-grad"), " ",
+            { class: "title", "aria-label": "AI Workflows with GitHub Copilot" },
+            letters("AI Workflows", "l-grad"), " ",
             letters("with GitHub Copilot", "l-out")
           ),
           h(
@@ -1613,7 +1613,7 @@
         h("div", { class: "marquee", "aria-hidden": "true" }, h("div", { class: "track" }, ...trackHalf(), ...trackHalf()))
       );
       out.push({
-        id: "github-copilot-cli",
+        id: "ai-workflows-with-github-copilot",
         group: "intro",
         el,
         notes: [

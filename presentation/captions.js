@@ -1,8 +1,8 @@
 // Two-speaker roll-up closed-caption scripts (Kiosk K + Captions C + Voice V) for GitHub Copilot CLI Cracktro.
 window.CracktroCaptions = {
   scripts: {
-    "github-copilot-cli": [
-      "Welcome to Building AI workflows with GitHub Copilot, an EUI session with Gabriela Dobrescu and Come Redon.",
+    "ai-workflows-with-github-copilot": [
+      "Welcome to AI Workflows with GitHub Copilot, an EUI session with Gabriela Dobrescu and Come Redon.",
       "We'll start with GitHub data residency, then walk through Copilot CLI and parallel sessions in the Copilot app."
     ],
     "github-data-residency": [
