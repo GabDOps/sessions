@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI Workflows with GitHub Copilot · UWV</title>
+<meta name="description" content="A UWV session with Gabriela Dobrescu: from task to reviewed PR with Agent mode in the IDE, research and planning in Copilot CLI, and parallel sessions in the GitHub Copilot app.">
+<link rel="stylesheet" href="../copilot-app/app.css?v=12">
+<link rel="stylesheet" href="agent-mode.css?v=1">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117' stroke='%233fb950' stroke-width='3'/%3E%3Cpath d='M18 22l12 10-12 10M34 42h14' fill='none' stroke='%235fed83' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PresentationDigitalDocument",
+  "name": "AI Workflows with GitHub Copilot",
+  "description": "UWV session on Agent mode in the IDE, Copilot CLI and the GitHub Copilot app: from task to reviewed PR on every surface.",
+  "hasPart": [
+    {
+      "@type": "WebPageElement",
+      "position": 1,
+      "name": "Building effective AI workflows with GitHub",
+      "url": "#ai-workflows-with-github-copilot",
+      "keywords": "UWV IDE CLI app Gabriela Dobrescu",
+      "description": "Gabriela Dobrescu introduces the UWV session: from task to reviewed PR, with Copilot across every surface."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 2,
+      "name": "Agent mode in your IDE",
+      "url": "#agent-mode-in-the-ide",
+      "keywords": "agent mode vs code visual studio jetbrains eclipse xcode agent loop multi-file edits terminal tests mcp #codebase approvals permissions checkpoints keep undo",
+      "description": "Interactive overview of Agent mode: give it a goal, it edits, runs and iterates, uses your tools and MCP servers, and you stay in control with approvals, diffs and checkpoints."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 3,
+      "name": "The agentic workflow in your IDE",
+      "url": "#agentic-workflow-in-the-ide",
+      "keywords": "ask plan agent /plan review plan implement diffs checkpoints copilot code review pull request shared runtime copilot cli copilot app vs code visual studio jetbrains eclipse xcode",
+      "description": "Plan, implement, review and ship from the editor with the Ask, Plan and Agent built-in agents; Agent mode is available in VS Code, Visual Studio, JetBrains IDEs, Eclipse and Xcode."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 4,
+      "name": "Part 01 — Meet Copilot CLI",
+      "url": "#meet-copilot-cli",
+      "keywords": "overview section meet copilot cli",
+      "description": "Section map for what GitHub Copilot CLI is and what ships out of the box."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 5,
+      "name": "What is the Copilot CLI?",
+      "url": "#what-is-the-copilot-cli",
+      "keywords": "what is copilot cli delegate sub-agents terminal interactive devops",
+      "description": "Built to delegate, not just chat: a home of capable agents in your terminal with live stepped CLI preview."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 6,
+      "name": "What’s in the box",
+      "url": "#whats-in-the-box",
+      "keywords": "vs code harness models copilot fusion 30% discount interactive plan autopilot shift+tab rubber duck research fleet delegate mcp sandbox issues prs actions",
+      "description": "Six out-of-the-box pillars including Copilot Fusion (30% discount until end of the year), 3 session modes + specialized agents, and native GitHub context."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 7,
+      "name": "Part 02 — Commands & Modes",
+      "url": "#commands-and-modes",
+      "keywords": "slash commands modes headless server sdk",
+      "description": "Section map for the interactive slash command cheat sheet and execution surfaces."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 8,
+      "name": "Slash command cheat sheet",
+      "url": "#slash-command-cheat-sheet",
+      "keywords": "/plan /review /rubber-duck /diff /fleet /delegate /remote /every /after /model /agent /skills /mcp /sandbox /yolo /fork /cwd /cd /context",
+      "description": "Interactive 2x2 slash command matrix with live simulated terminal output and /context spotlight."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 9,
+      "name": "Many modes. Many use cases.",
+      "url": "#many-modes-many-use-cases",
+      "keywords": "interactive headless copilot -p copilot --server json-rpc copilot sdk yaml cicd",
+      "description": "Interactive TUI ($ copilot), Headless automation ($ copilot -p), and JSON-RPC Server ($ copilot --server) for Copilot SDK."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 10,
+      "name": "Part 03 — Agentic Workflow",
+      "url": "#agentic-workflow",
+      "keywords": "workflow research plan fleet delegate context sandboxes",
+      "description": "Section map for the 4-stage demo workflow and context/sandbox best practices."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 11,
+      "name": "The Agentic Workflow",
+      "url": "#the-agentic-workflow",
+      "keywords": "/research /plan /fleet /delegate git worktrees mission control local cloud",
+      "description": "Four-stage pipeline: 01 /research Explore, 02 /plan Architect, 03 /fleet Parallelize locally, 04 /delegate Cloud handoff."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 12,
+      "name": "Context & Sandboxes",
+      "url": "#context-and-sandboxes",
+      "keywords": "/context token window sub-agents copilot fusion 30% discount /sandbox /yolo cloud sandbox safety",
+      "description": "Visual guide to keeping your context window lean with sub-agents, saving 30% through year-end with Copilot Fusion, and running safely inside sandboxes."
+    },
+    {
+      "@type": "WebPageElement",
+      "position": 13,
+      "name": "Let’s jump into the demo.",
+      "url": "#lets-jump-into-the-demo",
+      "keywords": "live demo finale checklist wizard",
+      "description": "CLI demo checklist and workflow wizard before the handoff to the Copilot app."
+    },
+    { "@type": "WebPageElement", "position": 14, "url": "#github-copilot-app", "name": "GitHub Copilot app", "description": "Direct several agents from one desktop workspace." },
+    { "@type": "WebPageElement", "position": 15, "url": "#what-is-the-copilot-app", "name": "What is the Copilot app?", "description": "Interactive overview of directing work, parallel sessions, worktree workspaces, and native GitHub + Azure DevOps context." }
+  ]
+}
+</script>
+</head>
+<body>
+<noscript>
+  <main style="max-width:48em;margin:3em auto;padding:0 1.5em;font:16px/1.6 system-ui,sans-serif;color:#e6edf3;background:#0d1117">
+    <h1>Building effective AI workflows with GitHub</h1>
+    <p>UWV session with Gabriela Dobrescu: Agent mode in the IDE, Copilot CLI and the GitHub Copilot app. Enable JavaScript to view the presentation.</p>
+  </main>
+</noscript>
+<template id="slide-github-copilot-app">
+  <section class="slide hero">
+    <div class="hero-ghost" aria-hidden="true">
+      <div>DIRECT AGENTS &nbsp; SHIP TOGETHER &nbsp; DIRECT AGENTS</div>
+      <div>PLAN &nbsp; BUILD &nbsp; REVIEW &nbsp; PLAN &nbsp; BUILD</div>
+    </div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="pill"><span class="live-dot"></span> UWV &middot; AGENTIC DEVELOPMENT</div>
+        <h1 class="hero-title"><span>GitHub</span> <span class="gradient">Copilot</span> <span class="outline">App</span></h1>
+        <p class="hero-subtitle">Many agents. One place.<br><strong>You stay in control.</strong></p>
+        <div class="hints">
+          <span><kbd>&rarr; / Space</kbd> Step &amp; advance</span>
+          <span><kbd>G</kbd> Slide map</span>
+          <span><kbd>N</kbd> Speaker notes</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock-window">
+          <div class="mock-bar"><span class="window-lights"><i></i><i></i><i></i></span><span>GitHub Copilot</span><span>YOUR WORKSPACE</span></div>
+          <div class="mock-body">
+            <div class="mock-sidebar">
+              <div class="mock-brand">GH <span>Copilot</span></div>
+              <div class="mock-nav">Pull requests</div>
+              <div class="mock-nav">Issues</div>
+              <div class="mock-nav">Automations</div>
+              <div class="mock-label">SESSIONS</div>
+              <div class="mock-nav selected">OctoCAT Supply</div>
+              <div class="mock-child"><i></i> Terms download</div>
+              <div class="mock-child"><i></i> Shopping cart</div>
+              <div class="mock-child"><i></i> Security hardening</div>
+            </div>
+            <div class="mock-content">
+              <div class="mock-heading">Your agents, at work <span>3 SESSIONS</span></div>
+              <div class="mock-prompt"><span>YOU</span><p>Help us make the store ready for our customers.</p></div>
+              <div class="mock-reply"><span>COPILOT</span><p>I'll work through the tasks in separate sessions, keeping each change ready for your review.</p></div>
+              <div class="mock-tasks">
+                <div><i></i><span>Terms download</span><b>IN PROGRESS</b></div>
+                <div><i></i><span>Shopping cart</span><b>IN PROGRESS</b></div>
+                <div><i></i><span>Security hardening</span><b>IN PROGRESS</b></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock-foot">ILLUSTRATIVE WORKSPACE <span>ONE PLACE TO DIRECT THE WORK</span></div>
+        </div>
+        <div class="float-tag"><span>01</span> YOUR GOAL <b>&rarr;</b> MANY WORKSTREAMS</div>
+      </div>
+    </div>
+    <div class="hero-marquee" aria-hidden="true">ISSUE TO MERGE &nbsp; &bull; &nbsp; PARALLEL SESSIONS &nbsp; &bull; &nbsp; YOUR CONTEXT &nbsp; &bull; &nbsp; HUMAN REVIEW &nbsp; &bull; &nbsp; ISSUE TO MERGE</div>
+  </section>
+</template>
+<template id="slide-what-is-the-copilot-app">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Meet the GitHub Copilot app</div><h2>What is the <span class="gradient">Copilot app?</span></h2></div>
+        <div class="header-tag">ISSUE TO MERGE &middot; IN ONE APP</div>
+      </header>
+      <div class="overview-grid slide-main" data-steps>
+        <div class="feature-list" aria-label="Copilot app capabilities">
+          <button type="button" class="feature" data-step="0"><span class="feature-num">01</span><span><strong>One place to direct the work</strong><small>Move from a task to changes, review and a pull request.</small></span></button>
+          <button type="button" class="feature" data-step="1"><span class="feature-num">02</span><span><strong>Several sessions at once</strong><small>Run and steer different workstreams side by side.</small></span></button>
+          <button type="button" class="feature" data-step="2"><span class="feature-num">03</span><span><strong>Separate worktree workspaces</strong><small>Give each worktree session its own branch and directory.</small></span></button>
+          <button type="button" class="feature" data-step="3"><span class="feature-num">04</span><span><strong>Context where you need it</strong><small>Use GitHub issues and PRs; connect Azure DevOps too.</small></span></button>
+        </div>
+        <div class="interactive-stage">
+          <div class="stage-topbar">
+            <span class="window-lights"><i></i><i></i><i></i></span>
+            <span class="stage-title">GITHUB COPILOT APP &middot; INTERACTIVE VIEW</span>
+            <span class="stage-counter" data-step-badge>01 / 04</span>
+          </div>
+
+          <div class="stage-body">
+            <!-- Scene 01: One place to direct the work -->
+            <div class="stage-scene" data-step-scene="0">
+              <div class="scene-kicker green">END-TO-END FLOW &middot; ONE DESKTOP WORKSPACE</div>
+              <div class="flow-track">
+                <div class="flow-node">
+                  <span class="flow-icon green">#42</span>
+                  <strong>Issue</strong>
+                  <small>Goal &amp; criteria</small>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-node active-node">
+                  <span class="flow-icon blue">&gt;_</span>
+                  <strong>Agent session</strong>
+                  <small>Plan &amp; edit</small>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-node">
+                  <span class="flow-icon purple">+/-</span>
+                  <strong>Diff</strong>
+                  <small>Inspect changes</small>
+                </div>
+                <div class="flow-arrow" aria-hidden="true">&rarr;</div>
+                <div class="flow-node">
+                  <span class="flow-icon green">PR</span>
+                  <strong>Pull request</strong>
+                  <small>Human decision</small>
+                </div>
+              </div>
+              <div class="flow-preview">
+                <div class="flow-preview-head">
+                  <span>PR #108 &middot; storefront-banner</span>
+                  <span class="badge-ready">READY FOR REVIEW</span>
+                </div>
+                <div class="flow-diff-lines">
+                  <div><span class="diff-file">src/components/HolidayBanner.tsx</span><span class="diff-stat"><b class="add">+42</b> <b class="del">-8</b></span></div>
+                  <div><span class="diff-file">tests/banner.keyboard.spec.ts</span><span class="diff-stat"><b class="add">+28</b> <b class="del">-0</b></span></div>
+                </div>
+                <div class="flow-checks">
+                  <span>&check; Keyboard dismiss test passed</span>
+                  <span>&check; Lint &amp; build clean</span>
+                  <span class="human-gate">Human approves merge</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 02: Several sessions at once -->
+            <div class="stage-scene" data-step-scene="1" hidden>
+              <div class="scene-kicker blue">PARALLEL MISSION CONTROL &middot; CLICK A SESSION</div>
+              <div class="app-sessions-board">
+                <button type="button" class="app-session-row is-focused">
+                  <div class="session-head">
+                    <span class="session-dot green"></span>
+                    <strong>Storefront holiday banner</strong>
+                    <span class="session-pill green">DIFF READY</span>
+                  </div>
+                  <div class="session-meta"><span>Mode: Plan &rarr; Interactive</span><span>Branch: feat/holiday-banner</span></div>
+                  <div class="session-bar"><i style="width: 92%" class="green"></i></div>
+                </button>
+                <button type="button" class="app-session-row">
+                  <div class="session-head">
+                    <span class="session-dot blue"></span>
+                    <strong>Promo landing page</strong>
+                    <span class="session-pill blue">RUNNING TESTS</span>
+                  </div>
+                  <div class="session-meta"><span>Mode: Autopilot</span><span>Branch: feat/promo-page</span></div>
+                  <div class="session-bar"><i style="width: 68%" class="blue"></i></div>
+                </button>
+                <button type="button" class="app-session-row">
+                  <div class="session-head">
+                    <span class="session-dot amber"></span>
+                    <strong>Approved launch copy</strong>
+                    <span class="session-pill amber">NEEDS INPUT</span>
+                  </div>
+                  <div class="session-meta"><span>Mode: Interactive</span><span>Branch: docs/launch-copy</span></div>
+                  <div class="session-bar"><i style="width: 45%" class="amber"></i></div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scene 03: Separate worktree workspaces -->
+            <div class="stage-scene" data-step-scene="2" hidden>
+              <div class="scene-kicker purple">ISOLATED CHECKOUTS &middot; ONE REPOSITORY</div>
+              <div class="wt-diagram">
+                <div class="wt-root">
+                  <span class="wt-badge">REPO</span>
+                  <div><strong>octocat-supply</strong><small>shared git history &middot; main</small></div>
+                </div>
+                <div class="wt-branches" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="wt-grid">
+                  <div class="wt-box">
+                    <span class="wt-path">../wt-banner</span>
+                    <strong>feat/banner</strong>
+                    <small>Own working tree &amp; chat</small>
+                  </div>
+                  <div class="wt-box">
+                    <span class="wt-path">../wt-promo</span>
+                    <strong>feat/promo</strong>
+                    <small>Own working tree &amp; chat</small>
+                  </div>
+                  <div class="wt-box">
+                    <span class="wt-path">../wt-copy</span>
+                    <strong>docs/copy</strong>
+                    <small>Own working tree &amp; chat</small>
+                  </div>
+                </div>
+                <div class="wt-guardrail"><strong>Boundary check:</strong> Worktrees isolate branches and files — they are <strong>not</strong> a security sandbox.</div>
+              </div>
+            </div>
+
+            <!-- Scene 04: Context where you need it -->
+            <div class="stage-scene" data-step-scene="3" hidden>
+              <div class="scene-kicker green">CONNECTED CONTEXT &middot; NATIVE + INTEGRATIONS</div>
+              <div class="ctx-hub">
+                <div class="ctx-col">
+                  <div class="ctx-card native">
+                    <span class="ctx-tag green">NATIVE</span>
+                    <strong>GitHub Issues</strong>
+                    <small>Acceptance criteria &amp; scope</small>
+                  </div>
+                  <div class="ctx-card native">
+                    <span class="ctx-tag green">NATIVE</span>
+                    <strong>Pull Requests</strong>
+                    <small>Diffs, checks &amp; review threads</small>
+                  </div>
+                </div>
+                <div class="ctx-center">
+                  <div class="ctx-core">
+                    <span>COPILOT</span>
+                    <strong>APP</strong>
+                  </div>
+                </div>
+                <div class="ctx-col">
+                  <div class="ctx-card integration">
+                    <span class="ctx-tag blue">INTEGRATION</span>
+                    <strong>Azure DevOps</strong>
+                    <small>Work items &amp; repos connected</small>
+                  </div>
+                  <div class="ctx-card integration">
+                    <span class="ctx-tag purple">LOCAL &amp; MCP</span>
+                    <strong>Repos &amp; Tools</strong>
+                    <small>Folders, skills &amp; approved MCP</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-caption">
+            <div class="caption-label">THE IDEA</div>
+            <p data-step-detail="0">Direct agents, inspect their work and carry it into the review process.</p>
+            <p data-step-detail="1">Switch between sessions without losing the conversation for each task.</p>
+            <p data-step-detail="2">A worktree separates files and branches. It is not a security sandbox.</p>
+            <p data-step-detail="3">Native GitHub context; Azure DevOps is available through its integration.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>SELECT A CARD OR PRESS &rarr; TO STEP THROUGH</span><span>NEXT: LIVE DEMO</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-agent-mode-in-the-ide">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Start where you already work &middot; Your IDE</div><h2>Agent mode in your <span class="gradient">IDE</span></h2>
+        <p class="subtitle">Give it a goal, not a prompt. It finds the code, makes the changes and checks its own work.</p></div>
+        <div class="header-tag blue">GOAL &rarr; EDITS &rarr; CHECKS &rarr; YOU</div>
+      </header>
+      <div class="overview-grid slide-main" data-steps>
+        <div class="feature-list" aria-label="Agent mode capabilities">
+          <button type="button" class="feature" data-step="0"><span class="feature-num">01</span><span><strong>Give it a goal</strong><small>Describe the outcome. It searches the codebase and gathers context itself.</small></span></button>
+          <button type="button" class="feature" data-step="1"><span class="feature-num">02</span><span><strong>It edits, runs and iterates</strong><small>Multi-file edits, terminal, builds and tests, then it fixes what fails.</small></span></button>
+          <button type="button" class="feature" data-step="2"><span class="feature-num">03</span><span><strong>Your context, your tools</strong><small>#-mentions, project instructions, MCP servers and skills.</small></span></button>
+          <button type="button" class="feature" data-step="3"><span class="feature-num">04</span><span><strong>You stay in control</strong><small>Approve tools, review every diff, keep or undo, restore checkpoints.</small></span></button>
+        </div>
+        <div class="interactive-stage">
+          <div class="stage-topbar">
+            <span class="window-lights"><i></i><i></i><i></i></span>
+            <span class="stage-title">VS CODE &middot; CHAT VIEW &middot; AGENT</span>
+            <span class="stage-counter" data-step-badge>01 / 04</span>
+          </div>
+
+          <div class="stage-body">
+            <!-- Scene 01: Give it a goal -->
+            <div class="stage-scene" data-step-scene="0">
+              <div class="scene-kicker green">THE AGENT LOOP &middot; UNDERSTAND &rarr; ACT &rarr; VALIDATE</div>
+              <div class="am-chat">
+                <div class="am-msg"><span>YOU</span><p>Add server-side validation for the email field on the registration form, with tests. Follow our existing patterns.</p></div>
+                <div class="am-trace">
+                  <div><i class="ok"></i>Searched <code>#codebase</code> for the registration form</div>
+                  <div><i class="ok"></i>Read 6 files &middot; found the pattern in <code>src/validation/</code></div>
+                  <div><i class="run"></i>Planning edits to 3 files&hellip;</div>
+                </div>
+                <div class="am-input">
+                  <span class="am-input-text">Describe what to build next</span>
+                  <div class="am-controls"><span>Copilot</span><span class="on">Agent</span><span>Auto</span><span>Manual permissions</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 02: Edits, terminal, tests -->
+            <div class="stage-scene" data-step-scene="1" hidden>
+              <div class="scene-kicker blue">MULTI-FILE EDITS &middot; TERMINAL &middot; TESTS</div>
+              <div class="flow-preview">
+                <div class="flow-preview-head"><span>3 files changed</span><span class="badge-ready">CHECKS PASSING</span></div>
+                <div class="flow-diff-lines">
+                  <div><span class="diff-file">src/validation/email.ts</span><span class="diff-stat"><b class="add">+31</b> <b class="del">-2</b></span></div>
+                  <div><span class="diff-file">src/api/register.ts</span><span class="diff-stat"><b class="add">+9</b> <b class="del">-3</b></span></div>
+                  <div><span class="diff-file">tests/register.email.spec.ts</span><span class="diff-stat"><b class="add">+46</b> <b class="del">-0</b></span></div>
+                </div>
+              </div>
+              <div class="am-term">
+                <div><b>$</b>npm test -- register</div>
+                <div class="bad">&#x2717; 1 failing &middot; rejects an empty email</div>
+                <div class="dim">Agent: trimming input before validation&hellip; re-running</div>
+                <div class="good">&check; 24 passing &middot; lint clean</div>
+              </div>
+            </div>
+
+            <!-- Scene 03: Context and tools -->
+            <div class="stage-scene" data-step-scene="2" hidden>
+              <div class="scene-kicker purple">YOUR CONTEXT &middot; YOUR TOOLS</div>
+              <div class="ctx-hub">
+                <div class="ctx-col">
+                  <div class="ctx-card native"><span class="ctx-tag green">#-MENTIONS</span><strong>Context on demand</strong><small><code>#codebase</code> <code>#file</code> <code>#fetch</code> &amp; images</small></div>
+                  <div class="ctx-card native"><span class="ctx-tag green">INSTRUCTIONS</span><strong>Your conventions</strong><small>Repo instructions the agent always follows</small></div>
+                </div>
+                <div class="ctx-center"><div class="ctx-core"><span>AGENT</span><strong>MODE</strong></div></div>
+                <div class="ctx-col">
+                  <div class="ctx-card integration"><span class="ctx-tag blue">MCP SERVERS</span><strong>Your systems</strong><small>GitHub MCP &amp; your approved internal tools</small></div>
+                  <div class="ctx-card integration"><span class="ctx-tag purple">EXTEND</span><strong>Skills &amp; custom agents</strong><small>Reusable team workflows</small></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 04: You stay in control -->
+            <div class="stage-scene" data-step-scene="3" hidden>
+              <div class="scene-kicker green">HUMAN IN THE LOOP &middot; EVERY STEP</div>
+              <div class="am-approve">
+                <div class="am-approve-head"><span>Run in terminal?</span><code>npm run db:migrate</code></div>
+                <div class="am-approve-btns"><span class="primary">Allow Once</span><span>In this Session</span><span>Skip</span></div>
+              </div>
+              <div class="am-review">
+                <div><strong>3 files changed</strong><span class="keep">Keep</span><span class="undo">Undo</span></div>
+                <div><strong>Checkpoint</strong><span>Restore files &amp; chat to before this request</span></div>
+              </div>
+              <div class="am-levels"><span class="on">Manual (default)</span><span>Assisted</span><span>Allow all</span><small>Org policy can restrict levels</small></div>
+            </div>
+          </div>
+
+          <div class="screen-caption">
+            <div class="caption-label">THE IDEA</div>
+            <p data-step-detail="0">You set the goal. The agent finds the relevant code before it changes anything.</p>
+            <p data-step-detail="1">It edits across files, runs your build and tests, reads the failures and iterates.</p>
+            <p data-step-detail="2">Point it at the right context and connect your own tools through MCP.</p>
+            <p data-step-detail="3">Approvals, diffs and checkpoints keep every change reviewable and reversible.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer"><span>SELECT A CARD OR PRESS &rarr; TO STEP THROUGH</span><span>NEXT: THE WORKFLOW IN YOUR IDE</span></footer>
+    </div>
+  </section>
+</template>
+<template id="slide-agentic-workflow-in-the-ide">
+  <section class="slide">
+    <div class="page">
+      <header class="page-header">
+        <div><div class="kicker">Plan &middot; Implement &middot; Review &middot; Ship</div><h2>The agentic workflow <span class="gradient">in your IDE</span></h2>
+        <p class="subtitle">The same flow we will run in the CLI, from the editor your teams already use.</p></div>
+        <div class="header-tag blue">ASK &middot; PLAN &middot; AGENT</div>
+      </header>
+      <div class="journey-layout am-journey slide-main" data-steps>
+        <div class="journey-cards">
+          <button type="button" class="journey-card" data-step="0"><span class="journey-num">01</span><span class="journey-icon">/plan</span><strong>Plan first</strong><small>The Plan agent researches the repo, asks questions and drafts a plan you review.</small></button>
+          <button type="button" class="journey-card" data-step="1"><span class="journey-num">02</span><span class="journey-icon">&gt;_</span><strong>Implement</strong><small>Agent works through the plan: edits, terminal and tests. Steer, queue or stop it.</small></button>
+          <button type="button" class="journey-card" data-step="2"><span class="journey-num">03</span><span class="journey-icon">+/-</span><strong>Review</strong><small>Walk the diffs, keep or undo, restore a checkpoint, ask Copilot code review.</small></button>
+          <button type="button" class="journey-card" data-step="3"><span class="journey-num">04</span><span class="journey-icon">PR</span><strong>Ship &amp; continue</strong><small>Commit and open a pull request, or carry on in Copilot CLI or the Copilot app.</small></button>
+        </div>
+        <div class="journey-detail">
+          <div class="detail-label">IN PRACTICE</div>
+          <p data-step-detail="0">Use <code>/plan</code> when the approach is uncertain or spans several parts of the code. Approving a plan is separate from approving tool actions.</p>
+          <p data-step-detail="1">Choose Implement Plan, or Autopilot for longer runs. Your permission level still decides which actions need your confirmation.</p>
+          <p data-step-detail="2">Every change lands as a reviewable diff. Checkpoints roll files and chat back to any earlier request.</p>
+          <p data-step-detail="3">VS Code, Copilot CLI and the Copilot app share one Copilot runtime, so the agent behaves the same wherever you pick the work up.</p>
+        </div>
+        <div class="am-ides">
+          <span class="am-ides-label">AGENT MODE IN</span>
+          <span class="am-ide">VS Code</span><span class="am-ide">Visual Studio</span><span class="am-ide">JetBrains IDEs</span><span class="am-ide">Eclipse</span><span class="am-ide">Xcode</span>
+          <small>Feature depth varies by IDE</small>
+        </div>
+      </div>
+      <footer class="slide-footer"><a href="https://docs.github.com/en/copilot/reference/copilot-feature-matrix" target="_blank" rel="noopener noreferrer">GitHub Docs: Copilot feature matrix &nearr;</a><span>NEXT: THE SAME HARNESS IN YOUR TERMINAL</span></footer>
+    </div>
+  </section>
+</template>
+<script src="../runtime.js?v=8"></script>
+<script src="captions.js?v=1"></script>
+<script src="../cli-wizard.js?v=8"></script>
+<script src="app-deck.js?v=1"></script>
+<script src="deck.js?v=1"></script>
+</body>
+</html>
